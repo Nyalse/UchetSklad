@@ -1,0 +1,22 @@
+C:\Users\assup\source\repos\Складской учет\Складской учет\obj\Debug\Складской учет.csproj.AssemblyReference.cache
+C:\Users\assup\source\repos\Складской учет\Складской учет\obj\Debug\MainWindow.g.cs
+C:\Users\assup\source\repos\Складской учет\Складской учет\obj\Debug\App.g.cs
+C:\Users\assup\source\repos\Складской учет\Складской учет\obj\Debug\Складской учет_MarkupCompile.cache
+C:\Users\assup\source\repos\Складской учет\Складской учет\obj\Debug\Складской учет_MarkupCompile.lref
+C:\Users\assup\source\repos\Складской учет\Складской учет\bin\Debug\Складской учет.exe.config
+C:\Users\assup\source\repos\Складской учет\Складской учет\bin\Debug\Складской учет.exe
+C:\Users\assup\source\repos\Складской учет\Складской учет\bin\Debug\Складской учет.pdb
+C:\Users\assup\source\repos\Складской учет\Складской учет\obj\Debug\MainWindow.baml
+C:\Users\assup\source\repos\Складской учет\Складской учет\obj\Debug\Складской учет.g.resources
+C:\Users\assup\source\repos\Складской учет\Складской учет\obj\Debug\Складской_учет.Properties.Resources.resources
+C:\Users\assup\source\repos\Складской учет\Складской учет\obj\Debug\Складской учет.csproj.GenerateResource.cache
+C:\Users\assup\source\repos\Складской учет\Складской учет\obj\Debug\Складской учет.csproj.CoreCompileInputs.cache
+C:\Users\assup\source\repos\Складской учет\Складской учет\obj\Debug\Складской учет.exe
+C:\Users\assup\source\repos\Складской учет\Складской учет\obj\Debug\Складской учет.pdb
+C:\Users\assup\source\repos\Складской учет\Складской учет\obj\Debug\Складской учет.exe.config
+C:\Users\assup\source\repos\Складской учет\Складской учет\obj\Debug\StorekeeperWindow.baml
+C:\Users\assup\source\repos\Складской учет\Складской учет\obj\Debug\Reg.g.cs
+C:\Users\assup\source\repos\Складской учет\Складской учет\obj\Debug\StorekeeperWindow.g.cs
+C:\Users\assup\source\repos\Складской учет\Складской учет\obj\Debug\Reg.baml
+C:\Users\assup\source\repos\Складской учет\Складской учет\obj\Debug\AccountantWindow.baml
+C:\Users\assup\source\repos\Складской учет\Складской учет\obj\Debug\AccountantWindow.g.cs
