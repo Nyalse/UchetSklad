@@ -4,6 +4,8 @@
         Title="Складской учет - Бухгалтер" Height="700" Width="1000" Icon="/Images/Logo.jpg">
     <Grid>
         <TabControl>
+           
+
             <TabItem Header="Оборотная ведомость">
                 <Grid Margin="10">
                     <Grid.RowDefinitions>

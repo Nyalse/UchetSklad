@@ -6,7 +6,11 @@
         <TabControl>
             <TabItem Header="Остатки материалов">
                 <Grid>
-                    <DataGrid x:Name="dgStockBalances" AutoGenerateColumns="False" Margin="10" Foreground="#FF010103" FontFamily="Segoe UI Semibold">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="59*"/>
+                        <ColumnDefinition Width="239*"/>
+                    </Grid.ColumnDefinitions>
+                    <DataGrid x:Name="dgStockBalances" AutoGenerateColumns="False" Margin="10,10,10,10" Foreground="#FF010103" FontFamily="Segoe UI Semibold" Grid.ColumnSpan="2">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Наименование"  Width="200"/>
                             <DataGridTextColumn Header="Категория"  Width="100"/>
@@ -18,7 +22,7 @@
                         </DataGrid.Columns>
                     </DataGrid>
                     <Button x:Name="btnRefresh" Content="Обновить" Click="BtnRefresh_Click" 
-                            HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10" Width="80"/>
+                            HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,10,0" Width="80" Grid.Column="1"/>
                 </Grid>
             </TabItem>
             <TabItem Header="Операции">
@@ -45,8 +49,10 @@
                     <TextBlock Text="Тип операции:" Grid.Row="0" Grid.Column="0" Margin="5" Foreground="#FF010103"
                                FontFamily="Segoe UI Semibold"/>
                     <ComboBox x:Name="cbOperationType" Grid.Row="0" Grid.Column="1" Margin="5" Foreground="#FF010103" FontFamily="Segoe UI Semibold">
-                        <ComboBoxItem Content="Приход (Оприходование)"/>
-                        <ComboBoxItem Content="Расход (Списание)"/>
+                        <ComboBoxItem Content="Оприходование"/>
+                        <ComboBoxItem Content="Изготовление"/>
+                        <ComboBoxItem Content="Перемещение"/>
+                        <ComboBoxItem Content="Списание"/>
                     </ComboBox>
                     <TextBlock Text="Наименование:" Grid.Row="1" Grid.Column="0" Margin="5" Foreground="#FF010103" 
                                FontFamily="Segoe UI Semibold"/>
@@ -116,23 +122,10 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
-                    <TextBlock Text="Создание задания на инвентаризацию:" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" 
+                    <TextBlock Text="Создание задание на инвентаризацию:" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" 
                                Margin="0,10,0,5" FontWeight="Bold" Foreground="#FF010103" FontFamily="Segoe UI Semibold" Width="230" HorizontalAlignment="Left"/>
-                    <TextBox x:Name="Zadanie_txb" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Width="500" HorizontalAlignment="Center" Margin="15,0,10,0" />
-
-                    <TextBlock Text="Склад:" Grid.Row="1" Grid.Column="0" Margin="5" Foreground="#FF010103" 
-                               FontFamily="Segoe UI Semibold"/>
-                    <ComboBox x:Name="cbInventoryWarehouse" Grid.Row="1" Grid.Column="1" Margin="5"
-                              DisplayMemberPath="Name" Foreground="#FF010103" FontFamily="Segoe UI Semibold"
-                              SelectionChanged="cbInventoryWarehouse_SelectionChanged"/>
-
-                    <!-- Добавлен пункт Зона склада в инвентаризацию -->
-                    <TextBlock Text="Зона склада:" Grid.Row="2" Grid.Column="0" Margin="5" Foreground="#FF010103" 
-                               FontFamily="Segoe UI Semibold"/>
-                    <ComboBox x:Name="cbInventoryZone" Grid.Row="2" Grid.Column="1" Margin="5"
-                              DisplayMemberPath="Name" Foreground="#FF010103" FontFamily="Segoe UI Semibold"/>
-
-                    <Button Content="Создать задание" Grid.Row="2" Grid.Column="2" Margin="5" 
+                    <TextBox x:Name="Zadanie_txb" Grid.Row="0" Grid.Column="1" Width="500" HorizontalAlignment="Left" Margin="230,10,0,10" />
+                    <Button Content="Создать задание" Grid.Row="0" Grid.Column="2" Margin="5" 
                             Click="CreateInventoryTask_Click" Height="30" Width="120"
                             Background="#FF97C325" Foreground="#FF010103" FontFamily="Segoe UI Semibold">
                         <Button.Resources>
@@ -143,7 +136,7 @@
                     </Button>
 
                     <DataGrid x:Name="dgInventoryItems" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" 
-                              AutoGenerateColumns="False" Margin="5" Height="250"
+                              AutoGenerateColumns="False" Margin="5,10,5,19"
                               Foreground="#FF010103" FontFamily="Segoe UI Semibold"
                               CanUserAddRows="True" CanUserDeleteRows="True">
                         <DataGrid.Columns>
@@ -152,8 +145,7 @@
                             <DataGridTextColumn Header="Материал" Binding="{Binding Material}" Width="100"/>
                             <DataGridTextColumn Header="Размер" Binding="{Binding Size}" Width="80"/>
                             <DataGridTextColumn Header="Системный остаток" Binding="{Binding SystemQuantity}" Width="120" IsReadOnly="True"/>
-                            <DataGridTextColumn Header="Фактический остаток" Binding="{Binding ActualQuantity}" Width="130"/>
-                            <DataGridTextColumn Header="Расхождение" Binding="{Binding Difference}" Width="100" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Фактический остаток" Width="130"/>
                         </DataGrid.Columns>
                     </DataGrid>
 
@@ -180,6 +172,15 @@
                         <Button Content="Сформировать отчет" Click="GenerateReport_Click" 
                                 Height="30" Width="140" Margin="5"
                                 Background="#FF97C325" Foreground="#FF010103" FontFamily="Segoe UI Semibold">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="5"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                        <Button Content="Отменить" Click="Back_Click" 
+         Height="30" Width="140" Margin="5"
+         Background="#FF97C325" Foreground="#FF010103" FontFamily="Segoe UI Semibold">
                             <Button.Resources>
                                 <Style TargetType="Border">
                                     <Setter Property="CornerRadius" Value="5"/>
